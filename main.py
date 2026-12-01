@@ -78,6 +78,10 @@ def main() -> int:
     target = out / "entry.txt"
     # Exactly the word plus one trailing newline; nothing else.
     target.write_text(WORD + "\n", encoding="utf-8")
+    # The grader reads entry.txt as a different uid, so make the file
+    # world-readable explicitly: a default 0600 mode would be unreadable
+    # to it and the entry would be rejected before the gate.
+    os.chmod(target, 0o644)
     # Read it back: a truncated or mangled write must fail loudly
     # here instead of silently reaching the gate as a bad entry.
     written = target.read_text(encoding="utf-8")
